@@ -1,30 +1,34 @@
+"""Play one round of rock, paper, scissors in the terminal."""
 
 import random
 
-'''
--1 Siccore
- 1 Rock
- 0 Paper
-
- 
-Scissors cuts Paper (Scissor wins over Paper)
-Rock blunts Scissors (Rock wins over Scissors)
-Paper covers Rock (Paper wins over Rock)
-
-'''
-
-computer =random.choice([-1,0,1])
-youcheck=input(f"\nEnter r-p-s for playing Rock-paper-scissor : ")
+MOVES = {"r": "rock", "p": "paper", "s": "scissors"}
+BEATS = {"rock": "scissors", "paper": "rock", "scissors": "paper"}
 
 
-reverse={'r':1,'p':0,'s':-1}
-you=reverse[youcheck]
+def outcome(player, computer):
+    """Return the result for two move names."""
+    if player not in BEATS or computer not in BEATS:
+        raise ValueError("Unknown move")
+    if player == computer:
+        return "Draw!"
+    if BEATS[player] == computer:
+        return "You win!"
+    return "Computer wins!"
 
-comp={1:'rock',0:'paper',-1:'scissor'}
 
-print(f"\nYou have entered : {comp[you]} \ncomputer has entered : {comp[computer]}\n")
+def main():
+    while True:
+        choice = input("Rock (r), paper (p), or scissors (s)? ").strip().lower()
+        if choice in MOVES:
+            break
+        print("Please enter r, p, or s.")
 
-if(computer==you):print(f"Its Draw!\n")
+    player = MOVES[choice]
+    computer = random.choice(list(MOVES.values()))
+    print(f"You chose {player}. Computer chose {computer}.")
+    print(outcome(player, computer))
 
-if((computer ==0 and you==-1) or (computer ==-1 and you==1) or (computer ==1 and you==0)):print(f"You wins!\n")
-else:print(f"Compuer Wins!\n")
+
+if __name__ == "__main__":
+    main()
