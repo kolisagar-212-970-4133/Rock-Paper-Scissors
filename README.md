@@ -1,23 +1,27 @@
-# Rock-Paper-Scissors Game
+# Rock, paper, scissors
 
-A simple console-based **Rock-Paper-Scissors** game implemented in Python. The game allows you to play against the computer, with the computer’s move being randomly generated.
+Play a single round against the computer in your terminal. The game uses Python's standard library and accepts **r** for rock, **p** for paper or **s** for scissors.
 
----
+## Play
 
-## How to Play
-- **r** → Rock  
-- **p** → Paper  
-- **s** → Scissors  
+```sh
+git clone https://github.com/kolisagar-212-970-4133/Rock-Paper-Scissors.git
+cd Rock-Paper-Scissors
+python3 main.py
+```
 
-### Game Rules:
-1. **Scissors cuts Paper** (Scissor wins over Paper).  
-2. **Rock blunts Scissors** (Rock wins over Scissors).  
-3. **Paper covers Rock** (Paper wins over Rock).  
-4. If both players make the same choice, it's a **draw**.
+Use Python 3.8+ or the Windows `py` launcher. Uppercase letters and surrounding spaces are accepted. Invalid entries prompt you to try again.
 
----
+## How a round works
 
-## Project Setup
-1. **Clone the Repository**  
-   ```bash
-   git clone https://github.com/kolisagar-212-970-4133/Rock-Paper-Scissors.git
+[main.py](main.py) handles input and chooses a random move. The separate `outcome(player, computer)` function resolves a round without reading input or generating random numbers.
+
+| Your move | Computer plays rock | Paper | Scissors |
+| --- | --- | --- | --- |
+| Rock | Draw | Lose | Win |
+| Paper | Win | Draw | Lose |
+| Scissors | Lose | Win | Draw |
+
+## Verify the rules
+
+Run `python3 -m unittest -v`. The [test suite](test_main.py) checks all nine combinations and simulates an invalid entry followed by a draw. The regression test verifies that the game prints exactly one result.
